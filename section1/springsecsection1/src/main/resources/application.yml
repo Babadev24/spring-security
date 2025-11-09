@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: ${SPRING_APP_NAME:springsecsection1}
+    ## Default user configuration for basic authentication on the UI
+  security:
+    user:
+      name: ${SECURITY_USERNAME:ndione}
+      password: ${SECURITY_PASSWORD:ndione}
+
+logging:
+  level:
+    org:
+      springframework:
+        security: ${SPRING_SECURITY_LOG_LEVEL:TRACE} # TRACE, allow to see security logs in console for debugging or knowing what's happening
+  pattern:
+    console: ${LOGPATTERN_CONSOLE:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %msg%n}
+
+server:
+  port: 8880
